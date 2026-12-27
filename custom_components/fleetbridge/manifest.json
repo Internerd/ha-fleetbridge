@@ -1,0 +1,13 @@
+{
+  "domain": "fleetbridge",
+  "name": "FleetBridge",
+  "codeowners": ["@Internerd"],
+  "config_flow": true,
+  "documentation": "https://github.com/Internerd/ha-fleetbridge",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Internerd/ha-fleetbridge/issues",
+  "loggers": ["custom_components.fleetbridge"],
+  "requirements": [],
+  "version": "0.1.0"
+}
