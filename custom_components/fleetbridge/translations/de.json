@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Flottenkonto verbinden",
+        "description": "Melde dich mit einem Benutzer an, der das Zugriffsrecht für WEBFLEET.connect hat. Empfohlen ist ein eigener Benutzer: Der Dienst erlaubt keine gleichzeitigen Anfragen desselben Benutzers.",
+        "data": {
+          "account": "Kontoname",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "apikey": "API-Schlüssel"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neu anmelden",
+        "description": "Die Zugangsdaten von Benutzer {username} (Konto {account}) wurden abgelehnt. Leere Felder behalten den gespeicherten Wert.",
+        "data": {
+          "password": "Passwort",
+          "apikey": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Dienst ist nicht erreichbar oder hat einen Fehler gemeldet. Details stehen im Protokoll.",
+      "invalid_auth": "Konto, Benutzername, Passwort oder API-Schlüssel ist falsch.",
+      "no_api_access": "Der Benutzer darf die Schnittstelle nicht nutzen. Prüfe den API-Schlüssel und das Zugriffsrecht für WEBFLEET.connect.",
+      "no_vehicles": "Die Anmeldung klappt, aber dieser Benutzer sieht keine Fahrzeuge. Prüfe seine Rechte.",
+      "quota": "Zu viele Anfragen oder Konto vorübergehend gesperrt. Warte einige Minuten und versuche es erneut."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Die Zugangsdaten wurden aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FleetBridge-Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "trip_report": "Fahrten und Kilometer heute",
+          "drivers": "Fahrer-Sensoren",
+          "hide_private_trips": "Position bei Privatfahrten ausblenden",
+          "message_queue": "Nachrichten-Queue (experimentell)",
+          "queue_interval": "Intervall der Nachrichten-Queue"
+        },
+        "data_description": {
+          "trip_report": "Ruft alle 15 Minuten den Fahrtenbericht ab.",
+          "drivers": "Personenbezogene Daten: Fahrernamen und Arbeitsstatus werden in Home Assistant aufgezeichnet. Nur einschalten, wenn du sie verarbeiten darfst (DSGVO).",
+          "hide_private_trips": "Position, Adresse, Geschwindigkeit und Ziel sind während einer Privatfahrt nicht verfügbar.",
+          "message_queue": "Liefert neue Positionen innerhalb von Sekunden. Nur mit eigenem API-Benutzer verwenden: Hier abgeholte Nachrichten fehlen jeder anderen Anwendung, die die Queue desselben Benutzers liest.",
+          "queue_interval": "Wird nur bei eingeschalteter Nachrichten-Queue verwendet."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "gps_valid": {
+        "name": "GPS gültig",
+        "state_attributes": {
+          "gps_status": {
+            "name": "GPS-Status",
+            "state": {
+              "ok": "OK",
+              "inaccurate": "Ungenau",
+              "last_known": "Letzte bekannte Position",
+              "invalid": "Kein GPS"
+            }
+          }
+        }
+      },
+      "ignition": { "name": "Zündung" },
+      "private_trip": { "name": "Privatfahrt" },
+      "standstill": { "name": "Stillstand" }
+    },
+    "device_tracker": {
+      "vehicle": {
+        "state_attributes": {
+          "course": { "name": "Kurs" },
+          "gps_status": {
+            "name": "GPS-Status",
+            "state": {
+              "ok": "OK",
+              "inaccurate": "Ungenau",
+              "last_known": "Letzte bekannte Position",
+              "invalid": "Kein GPS"
+            }
+          },
+          "object_number": { "name": "Fahrzeugnummer" }
+        }
+      }
+    },
+    "sensor": {
+      "address": { "name": "Adresse" },
+      "destination": { "name": "Ziel" },
+      "destination_distance": { "name": "Entfernung zum Ziel" },
+      "destination_eta": { "name": "Voraussichtliche Ankunft" },
+      "distance_today": { "name": "Strecke heute" },
+      "driver": { "name": "Fahrer" },
+      "driver_state": {
+        "name": "Arbeitsstatus Fahrer",
+        "state": {
+          "unknown_state": "Unbekannt",
+          "free_time": "Freizeit",
+          "pause": "Pause",
+          "standby": "Bereitschaft",
+          "working": "Arbeit",
+          "driving": "Lenkzeit",
+          "other_work": "Sonstige Arbeit"
+        }
+      },
+      "fuel_level": { "name": "Tankfüllstand" },
+      "fuel_volume": { "name": "Tankinhalt" },
+      "last_message": { "name": "Letzte Meldung" },
+      "last_position": { "name": "Letzte Position" },
+      "odometer": { "name": "Kilometerstand" },
+      "speed": { "name": "Geschwindigkeit" },
+      "trips_today": { "name": "Fahrten heute", "unit_of_measurement": "Fahrten" }
+    }
+  }
+}

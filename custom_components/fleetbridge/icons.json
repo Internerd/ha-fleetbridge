@@ -1,0 +1,29 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "gps_valid": { "default": "mdi:crosshairs-gps", "state": { "off": "mdi:crosshairs-off" } },
+      "ignition": { "default": "mdi:key-variant" },
+      "private_trip": { "default": "mdi:account-lock" },
+      "standstill": { "default": "mdi:car-brake-parking" }
+    },
+    "device_tracker": {
+      "vehicle": { "default": "mdi:car" }
+    },
+    "sensor": {
+      "address": { "default": "mdi:map-marker" },
+      "destination": { "default": "mdi:flag-checkered" },
+      "destination_distance": { "default": "mdi:map-marker-distance" },
+      "destination_eta": { "default": "mdi:clock-end" },
+      "distance_today": { "default": "mdi:map-marker-path" },
+      "driver": { "default": "mdi:account" },
+      "driver_state": { "default": "mdi:account-clock" },
+      "fuel_level": { "default": "mdi:gas-station" },
+      "fuel_volume": { "default": "mdi:gas-station" },
+      "last_message": { "default": "mdi:message-badge-outline" },
+      "last_position": { "default": "mdi:map-clock" },
+      "odometer": { "default": "mdi:counter" },
+      "speed": { "default": "mdi:speedometer" },
+      "trips_today": { "default": "mdi:road-variant" }
+    }
+  }
+}

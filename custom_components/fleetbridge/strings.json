@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect fleet account",
+        "description": "Sign in with a user that has the WEBFLEET.connect access right. A dedicated user is recommended: the service does not allow overlapping requests of the same user.",
+        "data": {
+          "account": "Account name",
+          "username": "Username",
+          "password": "Password",
+          "apikey": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The credentials of user {username} (account {account}) were rejected. Leave a field empty to keep the stored value.",
+        "data": {
+          "password": "Password",
+          "apikey": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The service could not be reached or reported an error. Details are in the log.",
+      "invalid_auth": "Account, username, password or API key is wrong.",
+      "no_api_access": "The user may not use the interface. Check the API key and the WEBFLEET.connect access right.",
+      "no_vehicles": "The sign-in works, but this user cannot see any vehicles. Check the user's rights.",
+      "quota": "Too many requests or account temporarily blocked. Wait a few minutes and try again."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "The credentials were updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FleetBridge options",
+        "data": {
+          "scan_interval": "Polling interval",
+          "trip_report": "Trips and distance today",
+          "drivers": "Driver sensors",
+          "hide_private_trips": "Hide position during private trips",
+          "message_queue": "Message queue (experimental)",
+          "queue_interval": "Message queue interval"
+        },
+        "data_description": {
+          "trip_report": "Fetches the trip report every 15 minutes.",
+          "drivers": "Personal data: driver names and work states are recorded in Home Assistant. Only enable this if you are allowed to process them.",
+          "hide_private_trips": "Position, address, speed and destination become unavailable while the vehicle is on a private trip.",
+          "message_queue": "Delivers new positions within seconds. Only use it with a dedicated API user: messages fetched here are gone for any other application that reads the same user's queue.",
+          "queue_interval": "Only used if the message queue is enabled."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "gps_valid": {
+        "name": "GPS valid",
+        "state_attributes": {
+          "gps_status": {
+            "name": "GPS status",
+            "state": {
+              "ok": "OK",
+              "inaccurate": "Inaccurate",
+              "last_known": "Last known position",
+              "invalid": "No GPS"
+            }
+          }
+        }
+      },
+      "ignition": { "name": "Ignition" },
+      "private_trip": { "name": "Private trip" },
+      "standstill": { "name": "Standstill" }
+    },
+    "device_tracker": {
+      "vehicle": {
+        "state_attributes": {
+          "course": { "name": "Course" },
+          "gps_status": {
+            "name": "GPS status",
+            "state": {
+              "ok": "OK",
+              "inaccurate": "Inaccurate",
+              "last_known": "Last known position",
+              "invalid": "No GPS"
+            }
+          },
+          "object_number": { "name": "Vehicle number" }
+        }
+      }
+    },
+    "sensor": {
+      "address": { "name": "Address" },
+      "destination": { "name": "Destination" },
+      "destination_distance": { "name": "Distance to destination" },
+      "destination_eta": { "name": "Estimated arrival" },
+      "distance_today": { "name": "Distance today" },
+      "driver": { "name": "Driver" },
+      "driver_state": {
+        "name": "Driver work state",
+        "state": {
+          "unknown_state": "Unknown",
+          "free_time": "Free time",
+          "pause": "Break",
+          "standby": "Standby",
+          "working": "Working",
+          "driving": "Driving",
+          "other_work": "Other work"
+        }
+      },
+      "fuel_level": { "name": "Fuel level" },
+      "fuel_volume": { "name": "Fuel volume" },
+      "last_message": { "name": "Last message" },
+      "last_position": { "name": "Last position" },
+      "odometer": { "name": "Odometer" },
+      "speed": { "name": "Speed" },
+      "trips_today": { "name": "Trips today", "unit_of_measurement": "trips" }
+    }
+  }
+}
