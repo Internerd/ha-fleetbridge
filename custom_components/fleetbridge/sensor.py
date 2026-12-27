@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -47,6 +48,7 @@ class VehicleSensorDescription(SensorEntityDescription):
     private: bool = False
     # Only created once the vehicle has reported a value.
     optional: bool = False
+    attributes_fn: Callable[[Vehicle], dict[str, Any]] | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -54,6 +56,19 @@ class TripSensorDescription(SensorEntityDescription):
     """Describes a sensor fed by the trip report."""
 
     value_fn: Callable[[TripSummary], float]
+
+
+def _coordinates(
+    latitude: float | None, longitude: float | None
+) -> dict[str, str | None]:
+    """Return coordinates as text that can be pasted into any map.
+
+    Attributes called latitude and longitude would put the sensor on Home
+    Assistant's map, on top of the vehicle's device tracker.
+    """
+    if latitude is None or longitude is None:
+        return {"coordinates": None}
+    return {"coordinates": f"{latitude:.6f}, {longitude:.6f}"}
 
 
 SENSORS = (
@@ -99,6 +114,7 @@ SENSORS = (
         translation_key="address",
         private=True,
         value_fn=lambda vehicle: vehicle.address,
+        attributes_fn=lambda vehicle: _coordinates(vehicle.latitude, vehicle.longitude),
     ),
     VehicleSensorDescription(
         key="last_position",
@@ -119,6 +135,9 @@ SENSORS = (
         translation_key="destination",
         private=True,
         value_fn=lambda vehicle: vehicle.destination,
+        attributes_fn=lambda vehicle: _coordinates(
+            vehicle.destination_latitude, vehicle.destination_longitude
+        ),
     ),
     VehicleSensorDescription(
         key="destination_eta",
@@ -218,6 +237,14 @@ class VehicleSensor(FleetEntity[VehicleCoordinator], SensorEntity):
             return None
         value = self.entity_description.value_fn(vehicle)
         return value[:MAX_STATE_LENGTH] if isinstance(value, str) else value
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return additional details."""
+        vehicle = self.coordinator.data.get(self._uid)
+        if vehicle is None or self.entity_description.attributes_fn is None:
+            return None
+        return self.entity_description.attributes_fn(vehicle)
 
 
 class TripSensor(FleetEntity[TripCoordinator], SensorEntity):

@@ -65,6 +65,12 @@ async def test_entities(hass, server, make_entry) -> None:
     }
     assert {key: hass.states.get(key).state for key in expected} == expected
 
+    address = hass.states.get("sensor.transporter_address").attributes
+    assert address["coordinates"] == "51.339695, 12.373074"
+    assert "latitude" not in address
+    destination = hass.states.get("sensor.transporter_destination").attributes
+    assert destination["coordinates"] == "51.500000, 12.500000"
+
     # Not reported, so not created.
     assert hass.states.get("sensor.transporter_fuel_volume") is None
     # Driver data is off by default and not even requested.
@@ -102,7 +108,9 @@ async def test_private_trip(hass, server, make_entry) -> None:
         "sensor.transporter_speed",
         "sensor.transporter_destination",
     ):
-        assert hass.states.get(entity_id).state == "unavailable"
+        state = hass.states.get(entity_id)
+        assert state.state == "unavailable"
+        assert not {"coordinates", "latitude", "course"} & set(state.attributes)
     assert hass.states.get("binary_sensor.transporter_private_trip").state == "on"
     assert hass.states.get("sensor.transporter_odometer").state == "123456.7"
 
@@ -323,5 +331,13 @@ async def test_diagnostics_and_logs(hass, server, make_entry, caplog) -> None:
     for secret in (CREDENTIALS["password"], CREDENTIALS["apikey"], token):
         assert secret not in dump
         assert secret not in ours
-    for private in ("Erika", "Inselstra", "51.339", "müller", "api-user", "Transp"):
+    for private in (
+        "Erika",
+        "Inselstra",
+        "51.339",
+        "51.5",
+        "müller",
+        "api-user",
+        "Transp",
+    ):
         assert private not in dump

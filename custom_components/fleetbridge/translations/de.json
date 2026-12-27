@@ -92,8 +92,14 @@
       }
     },
     "sensor": {
-      "address": { "name": "Adresse" },
-      "destination": { "name": "Ziel" },
+      "address": {
+        "name": "Adresse",
+        "state_attributes": { "coordinates": { "name": "Koordinaten" } }
+      },
+      "destination": {
+        "name": "Ziel",
+        "state_attributes": { "coordinates": { "name": "Koordinaten" } }
+      },
       "destination_distance": { "name": "Entfernung zum Ziel" },
       "destination_eta": { "name": "Voraussichtliche Ankunft" },
       "distance_today": { "name": "Strecke heute" },

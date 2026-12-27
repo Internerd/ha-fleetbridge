@@ -52,6 +52,8 @@ def vehicle(uid: str = "1-100-A", **overrides: Any) -> dict[str, Any]:
         "drivername": "Erika Muster",
         "driver_currentworkstate": 4,
         "dest_text": "Kunde",
+        "dest_latitude": 51500000,
+        "dest_longitude": 12500000,
         "dest_eta": "2026-12-27T11:00:00Z",
         "dest_distance": "12500",
         **overrides,

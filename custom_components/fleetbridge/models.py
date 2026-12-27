@@ -33,6 +33,8 @@ BASE_COLUMNS = [
     "standstill",
     "tripmode",
     "dest_text",
+    "dest_latitude",
+    "dest_longitude",
     "dest_eta",
     "dest_distance",
 ]
@@ -100,6 +102,14 @@ def _scaled(value: Any, divisor: int) -> float | None:
     return None if number is None else number / divisor
 
 
+def _coordinates(latitude: Any, longitude: Any) -> tuple[float | None, float | None]:
+    """Convert microdegrees; 0/0 means that there is no position."""
+    lat, lon = _scaled(latitude, 1_000_000), _scaled(longitude, 1_000_000)
+    if lat is None or lon is None or not (lat or lon):
+        return None, None
+    return lat, lon
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Vehicle:
     """Current state of one vehicle, in the units Home Assistant shows."""
@@ -129,6 +139,8 @@ class Vehicle:
     speed: int | None
     course: int | None
     destination: str | None
+    destination_latitude: float | None
+    destination_longitude: float | None
     destination_eta: datetime | None
     destination_distance: int | None
 
@@ -144,10 +156,12 @@ class Vehicle:
         place: Mapping[str, Any] = {} if hidden else record
         person: Mapping[str, Any] = record if drivers else {}
 
-        latitude = _scaled(place.get("latitude_mdeg"), 1_000_000)
-        longitude = _scaled(place.get("longitude_mdeg"), 1_000_000)
-        if latitude is None or longitude is None or not (latitude or longitude):
-            latitude = longitude = None
+        latitude, longitude = _coordinates(
+            place.get("latitude_mdeg"), place.get("longitude_mdeg")
+        )
+        destination_latitude, destination_longitude = _coordinates(
+            place.get("dest_latitude"), place.get("dest_longitude")
+        )
 
         uid = str(record["objectuid"])
         number = _text(record.get("objectno"))
@@ -176,6 +190,8 @@ class Vehicle:
             speed=_int(place.get("speed")),
             course=_int(place.get("course")),
             destination=_text(place.get("dest_text")),
+            destination_latitude=destination_latitude,
+            destination_longitude=destination_longitude,
             destination_eta=_time(place.get("dest_eta")),
             destination_distance=_int(place.get("dest_distance")),
         )

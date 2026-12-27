@@ -60,6 +60,7 @@ def test_private_trip() -> None:
     for name in ("latitude", "longitude", "address", "speed", "course"):
         assert getattr(car, name) is None
     assert car.destination is None
+    assert car.destination_latitude is None
     assert car.odometer == 123456.7
     shown = parse(vehicle(tripmode=1), hide_private=False)
     assert not shown.hidden

@@ -92,8 +92,14 @@
       }
     },
     "sensor": {
-      "address": { "name": "Address" },
-      "destination": { "name": "Destination" },
+      "address": {
+        "name": "Address",
+        "state_attributes": { "coordinates": { "name": "Coordinates" } }
+      },
+      "destination": {
+        "name": "Destination",
+        "state_attributes": { "coordinates": { "name": "Coordinates" } }
+      },
       "destination_distance": { "name": "Distance to destination" },
       "destination_eta": { "name": "Estimated arrival" },
       "distance_today": { "name": "Distance today" },

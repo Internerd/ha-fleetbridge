@@ -19,6 +19,8 @@ TO_REDACT = {
     CONF_USERNAME,
     "address",
     "destination",
+    "destination_latitude",
+    "destination_longitude",
     "driver_name",
     "driver_number",
     "latitude",

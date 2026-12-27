@@ -21,8 +21,9 @@ One device per vehicle:
 | Device tracker | GPS position, with course, GPS status and vehicle number as attributes |
 | Odometer | km |
 | Fuel level (%) / fuel volume (l) | Each one appears only once the vehicle reports it, which depends on the tracking hardware |
-| Speed, address, last position | |
-| Destination, estimated arrival, distance to destination | While a navigation destination is set |
+| Speed, last position | |
+| Address | Street address, with the coordinates as an attribute |
+| Destination, estimated arrival, distance to destination | While a navigation destination is set; the destination has its coordinates as an attribute |
 | Trips today, distance today | From the trip report, every 15 minutes (optional) |
 | Ignition, standstill | |
 | GPS valid, private trip | Diagnostic |

@@ -10,6 +10,7 @@ read.
 First version.
 
 - Device tracker, sensors and binary sensors per vehicle, polled every 60 s
+- Street address and coordinates of the vehicle and its navigation destination
 - Trips and distance today
 - Optional driver sensors, off by default
 - Position hidden during private trips, on by default
